@@ -1,0 +1,37 @@
+services:
+  nodo1:
+    build: .
+    hostname: nodo1
+    container_name: nodo1
+    volumes:
+      - .:/root/caso_3
+    networks:
+      hpc_net:
+        ipv4_address: 172.28.0.11
+
+  nodo2:
+    build: .
+    hostname: nodo2
+    container_name: nodo2
+    volumes:
+      - .:/root/caso_3
+    networks:
+      hpc_net:
+        ipv4_address: 172.28.0.12
+
+  nodo3:
+    build: .
+    hostname: nodo3
+    container_name: nodo3
+    volumes:
+      - .:/root/caso_3
+    networks:
+      hpc_net:
+        ipv4_address: 172.28.0.13
+
+networks:
+  hpc_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
