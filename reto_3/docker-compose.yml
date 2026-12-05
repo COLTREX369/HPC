@@ -1,0 +1,43 @@
+services:
+  headnode:
+    build: .
+    hostname: headnode
+    container_name: headnode
+    volumes:
+      - .:/root/reto_3
+    networks:
+      hpc_net:
+        ipv4_address: 172.29.0.10
+  nodo1:
+    build: .
+    hostname: nodo1
+    container_name: nodo1
+    volumes:
+      - .:/root/reto_3
+    networks:
+      hpc_net:
+        ipv4_address: 172.29.0.11
+  nodo2:
+    build: .
+    hostname: nodo2
+    container_name: nodo2
+    volumes:
+      - .:/root/reto_3
+    networks:
+      hpc_net:
+        ipv4_address: 172.29.0.12
+  nodo3:
+    build: .
+    hostname: nodo3
+    container_name: nodo3
+    volumes:
+      - .:/root/reto_3
+    networks:
+      hpc_net:
+        ipv4_address: 172.29.0.13
+networks:
+  hpc_net:
+    driver: bridge
+    ipam:
+      config:
+          - subnet: 172.29.0.0/24
